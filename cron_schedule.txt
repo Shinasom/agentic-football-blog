@@ -1,0 +1,15 @@
+# Cron Schedule for Daily Article Publishing
+# This cron job runs daily at 10 PM IST (16:30 UTC)
+# Add this to your crontab using: crontab -e
+
+# Daily publishing at 10 PM IST
+30 16 * * * cd /path/to/football-blog && /path/to/venv/bin/python manage.py publish_daily >> /var/log/football-blog/cron.log 2>&1
+
+# Alternative: If your server is set to IST timezone
+0 22 * * * cd /path/to/football-blog && /path/to/venv/bin/python manage.py publish_daily >> /var/log/football-blog/cron.log 2>&1
+
+# Instructions:
+# 1. Replace /path/to/football-blog with your actual project path
+# 2. Replace /path/to/venv with your virtual environment path
+# 3. Ensure the log directory exists: mkdir -p /var/log/football-blog
+# 4. Make sure the Django environment variables are available to cron

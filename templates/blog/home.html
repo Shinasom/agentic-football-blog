@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Agentic Football Blog{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    .hero h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .post-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .post-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .post-card h3 {
+        margin-bottom: 0.5rem;
+        color: #1a1a2e;
+    }
+    .post-card .meta {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .post-card .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: #667eea;
+        color: white;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+    .post-card a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .post-card a:hover {
+        text-decoration: underline;
+    }
+    .no-posts {
+        text-align: center;
+        padding: 3rem;
+        background: white;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Welcome to the Future of Football Blogging</h2>
+    <p>Daily AI-generated match recaps, previews, and commentary</p>
+</div>
+
+<h2>Latest Posts</h2>
+
+{% if latest_posts %}
+<div class="posts-grid">
+    {% for post in latest_posts %}
+    <div class="post-card">
+        <span class="badge">{{ post.get_article_type_display }}</span>
+        <h3>{{ post.title }}</h3>
+        <div class="meta">
+            {% if post.teams %}{{ post.teams }}{% endif %}
+            {% if post.score %}| {{ post.score }}{% endif %}
+            <br>
+            Published: {{ post.published_at|date:"F d, Y - H:i" }}
+        </div>
+        <p>{{ post.content|truncatewords:30 }}</p>
+        <p><a href="{% url 'blog:post_detail' post.pk %}">Read more &rarr;</a></p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-posts">
+    <h3>No posts yet!</h3>
+    <p>The AI is preparing the first batch of articles. Check back soon!</p>
+</div>
+{% endif %}
+
+{% if latest_posts %}
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'blog:post_list' %}" style="color: #667eea; text-decoration: none; font-size: 1.1rem;">View all posts &rarr;</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+# Render deployment configuration
+# For more information: https://render.com/docs/yaml-spec
+
+services:
+  # Web Service
+  - type: web
+    name: football-blog
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate"
+    startCommand: "gunicorn football_blog.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: football-blog-db
+          property: connectionString
+
+  # PostgreSQL Database
+  - type: pserv
+    name: football-blog-db
+    env: docker
+    plan: free
+    region: oregon
+
+# Cron Jobs (for paid plans)
+# Uncomment and configure if you upgrade to a paid plan
+# - type: cron
+#   name: daily-publisher
+#   env: python
+#   schedule: "0 22 * * *"  # 10 PM IST (adjust for your timezone)
+#   buildCommand: "pip install -r requirements.txt"
+#   startCommand: "python manage.py publish_daily"
